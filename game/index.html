@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockmaker's Vault — an escape room</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <header id="hud">
+    <div id="hud-title">THE CLOCKMAKER'S VAULT</div>
+    <div id="objective" aria-live="polite"></div>
+    <div id="hud-stats">
+      <span id="timer" title="Time">00:00</span>
+      <span id="clicks" title="Clicks">0 clicks</span>
+      <button id="btn-hint" type="button">Hint (H)</button>
+      <button id="btn-mute" type="button">Sound: on</button>
+      <button id="btn-restart" type="button">Restart (R)</button>
+    </div>
+  </header>
+
+  <main id="room-wrap">
+    <div id="room"></div>
+    <div id="tooltip" hidden></div>
+    <div id="panel-root"></div>
+
+    <section id="title-screen" class="overlay">
+      <div class="title-card">
+        <div class="title-kicker">A ONE-ROOM ESCAPE</div>
+        <h1>The Clockmaker's<br>Vault</h1>
+        <p class="title-story">Old Elias wound every clock in the house — then locked
+        himself out of his own study, or so the story goes. The door has three
+        locks, the room keeps its secrets in plain sight, and midnight is coming.</p>
+        <ul class="howto">
+          <li><b>Click</b> objects to examine them. Hovering shows what you can touch.</li>
+          <li><b>Pick up</b> tools, then select one in the satchel and click where to use it.</li>
+          <li>Every code is hidden somewhere in this room. Read the room.</li>
+        </ul>
+        <button id="btn-start" type="button">Step inside</button>
+        <div class="title-keys">Esc closes panels · H hint · R restart · digits work on the keypad</div>
+      </div>
+    </section>
+
+    <section id="end-screen" class="overlay" hidden>
+      <div class="title-card">
+        <div class="title-kicker">THE DOOR SWINGS OPEN</div>
+        <h1>You escaped!</h1>
+        <div id="end-stars" aria-label="rating"></div>
+        <p id="end-stats"></p>
+        <p class="title-story">Behind you, a hundred clocks begin to tick again —
+        every one of them, at last, telling the same time.</p>
+        <button id="btn-again" type="button">Play again</button>
+      </div>
+    </section>
+  </main>
+
+  <footer id="lower">
+    <div id="examine" aria-live="polite"><span id="examine-text">…</span></div>
+    <div id="satchel">
+      <div id="satchel-label">SATCHEL</div>
+      <div id="inventory"></div>
+    </div>
+  </footer>
+</div>
+<script src="src/state.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/room.js"></script>
+<script src="src/panels.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
